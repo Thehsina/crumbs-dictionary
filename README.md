@@ -1,5 +1,5 @@
 <p align="left">
-  <img src="public/logo.svg" alt="Crumb’s Dictionary — Picture &amp; Phonics" width="420" />
+  <img src="public/logo.png" alt="Crumb’s Dictionary — Picture &amp; Phonics" width="280" />
 </p>
 
 # Crumb’s Dictionary

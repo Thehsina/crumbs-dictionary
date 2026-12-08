@@ -5,7 +5,11 @@ import { categoryById } from '../../data/categories'
 import { words } from '../../data/words'
 import { playPaperRustle } from '../../utils/chime'
 
-export function BookQuickSearch() {
+type BookQuickSearchProps = {
+  className?: string
+}
+
+export function BookQuickSearch({ className = 'max-w-md' }: BookQuickSearchProps) {
   const [query, setQuery] = useState('')
   const [isFocused, setIsFocused] = useState(false)
   const navigate = useNavigate()
@@ -31,7 +35,7 @@ export function BookQuickSearch() {
   }
 
   return (
-    <div className="relative w-full min-w-0 max-w-md">
+    <div className={['relative w-full min-w-0', className].filter(Boolean).join(' ')}>
       <form
         onSubmit={(e) => {
           e.preventDefault()

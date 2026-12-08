@@ -328,7 +328,7 @@ export function WordDetailPage() {
         onTouchCancel={() => endDrag()}
         onMouseDown={handleMouseDown}
         onWheel={handleWheel}
-        className="touch-pan-y select-none cursor-grab active:cursor-grabbing"
+        className="w-full min-w-0 touch-pan-y select-none cursor-grab active:cursor-grabbing"
         style={{ perspective: 1400 }}
       >
         <BookFrame activeLetter={activeLetter} showAlphabetTabs showCenterCrease>
@@ -370,9 +370,9 @@ export function WordDetailPage() {
               className="flex flex-col origin-center"
             >
               {/* Two-Page Spread Grid (Desktop/Tablet side-by-side, Mobile stacked) */}
-              <div className="grid md:grid-cols-2">
+              <div className="grid w-full min-w-0 grid-cols-1 md:grid-cols-2">
                 {/* LEFT PAGE: Category Ribbon, Framed Illustration, Speaker Bubble */}
-                <div className="flex flex-col items-center justify-between gap-3 p-3.5 sm:p-5 md:pr-7">
+                <div className="flex w-full min-w-0 flex-col items-center justify-between gap-3 p-3.5 sm:p-5 md:pr-7">
                   <div className="flex w-full items-center justify-between gap-2">
                     <Link
                       to={`/words?category=${category.id}`}
@@ -430,7 +430,7 @@ export function WordDetailPage() {
                 </div>
 
                 {/* RIGHT PAGE: Word, Colour-Coded Syllables, Meaning, Read Aloud, Example */}
-                <div className="flex flex-col justify-between gap-3 border-t border-[#e6dac3] md:border-t-0 p-3.5 sm:p-5 md:pl-7">
+                <div className="flex w-full min-w-0 flex-col justify-between gap-3 border-t border-[#e6dac3] md:border-t-0 p-3.5 sm:p-5 md:pl-7">
                   <div className="space-y-3">
                     <div className="flex items-center justify-between gap-2">
                       <span className="inline-flex rounded-full bg-[#f4ecdc] px-3 py-1 text-[10px] font-bold uppercase tracking-[0.14em] text-[#6e5d52] ring-1 ring-[#e2d4bc]">

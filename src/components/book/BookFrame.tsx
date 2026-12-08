@@ -94,8 +94,8 @@ export function BookFrame({
         {/* Hardcover Book Binding Shell */}
         <div className="relative min-w-0 flex-1 rounded-[1.75rem] bg-[#785640] p-1.5 sm:p-2.5 shadow-[0_24px_55px_-20px_rgba(44,34,30,0.5)] ring-1 ring-[#573c2b]">
           {/* Subtle page stack edge effect */}
-          <div className="relative rounded-[1.45rem] bg-[#efe5d3] p-1 shadow-inner">
-            <div className="book-paper relative overflow-hidden rounded-[1.25rem] border border-[#e3d7c1] shadow-[inset_0_0_24px_rgba(120,86,64,0.08)]">
+          <div className="relative w-full min-w-0 rounded-[1.45rem] bg-[#efe5d3] p-1 shadow-inner">
+            <div className="book-paper relative w-full min-w-0 overflow-hidden rounded-[1.25rem] border border-[#e3d7c1] shadow-[inset_0_0_24px_rgba(120,86,64,0.08)]">
               {/* Vertical center spine crease shadow (Desktop/Tablet spread) */}
               {showCenterCrease ? (
                 <div
@@ -110,7 +110,7 @@ export function BookFrame({
                 />
               ) : null}
 
-              <div className="relative z-20">{children}</div>
+              <div className="relative z-20 w-full min-w-0">{children}</div>
             </div>
           </div>
         </div>
