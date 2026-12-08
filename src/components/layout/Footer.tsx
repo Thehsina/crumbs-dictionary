@@ -12,6 +12,18 @@ export function Footer() {
         <p className="text-[11px] sm:text-xs text-[#6e5d52]">
           &copy; {new Date().getFullYear()} Crumb’s Dictionary. Little bites of big words.
         </p>
+
+        <p className="text-[11px] sm:text-xs text-[#6e5d52]">
+          Developed by{' '}
+          <a
+            href="https://thehsina-portfolio.vercel.app/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="font-medium transition-colors hover:text-[#8b5e3c] hover:underline"
+          >
+            Thehsina
+          </a>
+        </p>
       </div>
     </footer>
   )
