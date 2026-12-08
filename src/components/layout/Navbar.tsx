@@ -4,8 +4,8 @@ import { BrandLogo } from './BrandLogo'
 
 export function Navbar() {
   return (
-    <header className="shrink-0 z-40 border-b border-[#d9ceb8]/80 bg-[#fdf8f0]/90 backdrop-blur-md">
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 px-3 py-2 sm:px-6 sm:py-2.5 lg:px-8">
+    <header className="z-40 shrink-0 md:border-b md:border-[#d9ceb8]/80 md:bg-[#fdf8f0]/90 md:backdrop-blur-md">
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-2 py-1 md:px-6 md:py-2.5 lg:px-8">
         <NavLink
           to="/"
           aria-label="Crumb’s Dictionary home"

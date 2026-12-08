@@ -19,6 +19,7 @@ type BookFrameProps = {
   activeLetter?: string
   showAlphabetTabs?: boolean
   showCenterCrease?: boolean
+  fillHeight?: boolean
 }
 
 export function BookFrame({
@@ -26,6 +27,7 @@ export function BookFrame({
   activeLetter,
   showAlphabetTabs = true,
   showCenterCrease = true,
+  fillHeight = false,
 }: BookFrameProps) {
   const navigate = useNavigate()
 
@@ -49,7 +51,12 @@ export function BookFrame({
   }
 
   return (
-    <div className="relative mx-auto w-full min-w-0 max-w-6xl">
+    <div
+      className={[
+        'relative mx-auto w-full min-w-0 max-w-6xl',
+        fillHeight ? 'flex h-full min-h-0 flex-col md:block md:h-auto md:min-h-0' : '',
+      ].join(' ')}
+    >
       {/* Mobile A-Z Horizontal Dictionary Ribbon */}
       {showAlphabetTabs ? (
         <div
@@ -59,7 +66,7 @@ export function BookFrame({
           onTouchEnd={(e) => e.stopPropagation()}
           onMouseDown={(e) => e.stopPropagation()}
           onWheel={(e) => e.stopPropagation()}
-          className="mb-2 flex w-full min-w-0 items-center gap-1.5 overflow-x-auto pb-0.5 md:hidden no-scrollbar"
+          className="mb-1 flex w-full min-w-0 shrink-0 items-center gap-1 overflow-x-auto pb-0.5 md:mb-2 md:gap-1.5 md:hidden no-scrollbar"
           role="navigation"
           aria-label="Alphabet index tabs"
         >
@@ -90,12 +97,32 @@ export function BookFrame({
         </div>
       ) : null}
 
-      <div className="relative flex min-w-0 items-stretch">
+      <div
+        className={[
+          'relative flex min-w-0 items-stretch',
+          fillHeight ? 'min-h-0 flex-1 md:min-h-0 md:flex-none' : '',
+        ].join(' ')}
+      >
         {/* Hardcover Book Binding Shell */}
-        <div className="relative min-w-0 flex-1 rounded-[1.75rem] bg-[#785640] p-1.5 sm:p-2.5 shadow-[0_24px_55px_-20px_rgba(44,34,30,0.5)] ring-1 ring-[#573c2b]">
+        <div
+          className={[
+            'relative min-w-0 flex-1 rounded-[1.75rem] bg-[#785640] p-1.5 sm:p-2.5 shadow-[0_24px_55px_-20px_rgba(44,34,30,0.5)] ring-1 ring-[#573c2b]',
+            fillHeight ? 'flex min-h-0 flex-col md:min-h-0 md:flex-none' : '',
+          ].join(' ')}
+        >
           {/* Subtle page stack edge effect */}
-          <div className="relative w-full min-w-0 rounded-[1.45rem] bg-[#efe5d3] p-1 shadow-inner">
-            <div className="book-paper relative w-full min-w-0 overflow-hidden rounded-[1.25rem] border border-[#e3d7c1] shadow-[inset_0_0_24px_rgba(120,86,64,0.08)]">
+          <div
+            className={[
+              'relative w-full min-w-0 rounded-[1.45rem] bg-[#efe5d3] p-1 shadow-inner',
+              fillHeight ? 'flex min-h-0 flex-1 flex-col md:min-h-0 md:flex-none' : '',
+            ].join(' ')}
+          >
+            <div
+              className={[
+                'book-paper relative w-full min-w-0 overflow-hidden rounded-[1.25rem] border border-[#e3d7c1] shadow-[inset_0_0_24px_rgba(120,86,64,0.08)]',
+                fillHeight ? 'flex min-h-0 flex-1 flex-col md:min-h-0 md:flex-none' : '',
+              ].join(' ')}
+            >
               {/* Vertical center spine crease shadow (Desktop/Tablet spread) */}
               {showCenterCrease ? (
                 <div
@@ -110,7 +137,14 @@ export function BookFrame({
                 />
               ) : null}
 
-              <div className="relative z-20 w-full min-w-0">{children}</div>
+              <div
+                className={[
+                  'relative z-20 w-full min-w-0',
+                  fillHeight ? 'flex min-h-0 flex-1 flex-col md:min-h-0 md:flex-none' : '',
+                ].join(' ')}
+              >
+                {children}
+              </div>
             </div>
           </div>
         </div>

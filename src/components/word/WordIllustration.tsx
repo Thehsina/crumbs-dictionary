@@ -20,12 +20,14 @@ export function WordIllustration({
       className={[
         'relative flex items-center justify-center overflow-hidden bg-gradient-to-br',
         word.accentClassName,
+        isDetail
+          ? 'flex-1 min-h-[140px] w-full rounded-2xl border border-[#E6D8C3]'
+          : '',
         className,
       ]
         .filter(Boolean)
         .join(' ')}
     >
-      {/* Soft decorative background shapes */}
       <svg
         viewBox="0 0 320 220"
         className="pointer-events-none absolute inset-0 h-full w-full opacity-60"
@@ -42,21 +44,19 @@ export function WordIllustration({
         />
       </svg>
 
-      {/* Subtle spark accents */}
       <span
         aria-hidden
-        className="pointer-events-none absolute left-6 bottom-5 text-amber-500/50 text-lg select-none"
+        className="pointer-events-none absolute bottom-5 left-6 select-none text-lg text-amber-500/50"
       >
         ✦
       </span>
       <span
         aria-hidden
-        className="pointer-events-none absolute right-7 top-6 text-indigo-400/50 text-sm select-none"
+        className="pointer-events-none absolute right-7 top-6 select-none text-sm text-indigo-400/50"
       >
         ✦
       </span>
 
-      {/* Central Illustrated Emoji Badge */}
       <motion.div
         animate={
           shouldReduceMotion
@@ -73,8 +73,8 @@ export function WordIllustration({
         className={[
           'relative z-10 flex items-center justify-center rounded-full bg-white/85 shadow-[0_14px_30px_-10px_rgba(42,34,56,0.2)] ring-4 ring-white/70 backdrop-blur-sm',
           isDetail
-            ? 'h-36 w-36 sm:h-44 sm:w-44'
-            : 'h-24 w-24 sm:h-28 sm:w-28',
+            ? 'h-40 w-40 sm:h-48 sm:w-48'
+            : 'h-28 w-28 sm:h-32 sm:w-32',
         ].join(' ')}
       >
         <span
@@ -82,8 +82,8 @@ export function WordIllustration({
           aria-label={word.word}
           className={
             isDetail
-              ? 'text-7xl sm:text-8xl leading-none select-none'
-              : 'text-5xl sm:text-6xl leading-none select-none'
+              ? 'select-none text-8xl leading-none sm:text-9xl'
+              : 'select-none text-7xl leading-none sm:text-8xl'
           }
         >
           {word.icon}

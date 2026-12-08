@@ -39,6 +39,18 @@ export function WordDetailPage() {
   const navigate = useNavigate()
   const shouldReduceMotion = useReducedMotion()
   const [direction, setDirection] = useState(1)
+  const [mobilePageState, setMobilePageState] = useState<{
+    wordId: string | undefined
+    page: 'picture' | 'details'
+  }>({ wordId: word?.id, page: 'picture' })
+  const mobilePage =
+    mobilePageState.wordId === word?.id ? mobilePageState.page : 'picture'
+  const flipMobilePage = useCallback(
+    (page: 'picture' | 'details') => {
+      setMobilePageState({ wordId: word?.id, page })
+    },
+    [word?.id],
+  )
 
   const touchStartX = useRef<number | null>(null)
   const touchStartY = useRef<number | null>(null)
@@ -148,13 +160,16 @@ export function WordDetailPage() {
       }
 
       if (isHorizontalSwipe.current && !shouldReduceMotion) {
-        const canMove =
-          (dx < 0 && Boolean(nextWord)) || (dx > 0 && Boolean(prevWord))
+        const mobile = window.matchMedia('(max-width: 767px)').matches
+        const canMove = mobile
+          ? (dx < 0 && (mobilePage === 'picture' || Boolean(nextWord))) ||
+            (dx > 0 && (mobilePage === 'details' || Boolean(prevWord)))
+          : (dx < 0 && Boolean(nextWord)) || (dx > 0 && Boolean(prevWord))
         const damped = canMove ? dx * 0.42 : dx * 0.14
         setSwipeOffset(Math.max(-84, Math.min(84, damped)))
       }
     },
-    [nextWord, prevWord, shouldReduceMotion],
+    [mobilePage, nextWord, prevWord, shouldReduceMotion],
   )
 
   const endDrag = useCallback(
@@ -171,7 +186,12 @@ export function WordDetailPage() {
           isHorizontalSwipe.current || Math.abs(deltaX) > Math.abs(deltaY) * 1.1
 
         if (horizontalIntent && Math.abs(deltaX) > 32) {
-          if (deltaX > 0 && nextWord) {
+          const mobile = window.matchMedia('(max-width: 767px)').matches
+          if (mobile && deltaX > 0 && mobilePage === 'picture') {
+            flipMobilePage('details')
+          } else if (mobile && deltaX < 0 && mobilePage === 'details') {
+            flipMobilePage('picture')
+          } else if (deltaX > 0 && nextWord) {
             goToNext()
           } else if (deltaX < 0 && prevWord) {
             goToPrev()
@@ -187,7 +207,7 @@ export function WordDetailPage() {
       mouseDragging.current = false
       setSwipeOffset(0)
     },
-    [goToNext, goToPrev, nextWord, prevWord],
+    [flipMobilePage, goToNext, goToPrev, mobilePage, nextWord, prevWord],
   )
 
   const handleTouchStart = (e: TouchEvent<HTMLDivElement>) => {
@@ -292,32 +312,40 @@ export function WordDetailPage() {
     .filter(Boolean)
 
   return (
-    <div className="my-auto w-full min-w-0 space-y-2.5 sm:space-y-3">
+    <div className="mx-auto flex h-full min-h-0 w-full min-w-0 flex-col gap-1.5 md:my-auto md:block md:h-auto md:min-h-0 md:space-y-3">
       {/* Compact Search + Contents + Voice Bar above Book */}
-      <div className="mx-auto flex w-full min-w-0 max-w-6xl flex-col gap-2 lg:flex-row lg:items-center lg:justify-between">
-        <div className="flex flex-wrap items-center gap-2">
-          <Link
-            to="/?view=toc"
-            onClick={() => playPaperRustle()}
-            className="inline-flex items-center gap-1.5 rounded-full bg-[#fdf8f0] px-3 py-1.5 text-xs font-bold text-[#2C221E] ring-1 ring-[#d6cbb7] shadow-xs hover:bg-white"
-          >
-            <BookOpen className="h-3.5 w-3.5 text-[#785640]" aria-hidden />
-            <span>Contents</span>
-          </Link>
+      <div className="mx-auto flex w-full min-w-0 shrink-0 max-w-6xl flex-col gap-1.5 md:gap-2 lg:flex-row lg:items-center lg:justify-between">
+        <div className="flex w-full min-w-0 flex-col gap-1 md:flex-row md:items-center md:gap-2">
+          <div className="relative flex w-full shrink-0 flex-wrap items-center gap-1.5 md:w-auto md:gap-2">
+            <Link
+              to="/?view=toc"
+              onClick={() => playPaperRustle()}
+              className="inline-flex items-center gap-1.5 rounded-full bg-[#fdf8f0] px-3 py-1 text-[11px] font-bold text-[#2C221E] ring-1 ring-[#d6cbb7] shadow-xs hover:bg-white md:py-1.5 md:text-xs"
+            >
+              <BookOpen className="h-3.5 w-3.5 text-[#785640]" aria-hidden />
+              <span>Contents</span>
+            </Link>
 
-          <button
-            type="button"
-            onClick={handleSurpriseWord}
-            className="inline-flex items-center gap-1.5 rounded-full bg-amber-300/90 px-3 py-1.5 text-xs font-bold text-[#2C221E] shadow-xs hover:bg-amber-300 cursor-pointer"
-          >
-            <Shuffle className="h-3.5 w-3.5" aria-hidden />
-            <span>Surprise</span>
-          </button>
+            <button
+              type="button"
+              onClick={handleSurpriseWord}
+              className="inline-flex items-center gap-1.5 rounded-full bg-amber-300/90 px-3 py-1 text-[11px] font-bold text-[#2C221E] shadow-xs hover:bg-amber-300 cursor-pointer md:py-1.5 md:text-xs"
+            >
+              <Shuffle className="h-3.5 w-3.5" aria-hidden />
+              <span>Surprise</span>
+            </button>
+
+            <div className="sm:hidden">
+              <VoicePicker compact />
+            </div>
+          </div>
 
           <BookQuickSearch />
         </div>
 
-        <VoicePicker />
+        <div className="hidden sm:flex">
+          <VoicePicker />
+        </div>
       </div>
 
       {/* Interactive Two-Page Book Spread */}
@@ -328,10 +356,10 @@ export function WordDetailPage() {
         onTouchCancel={() => endDrag()}
         onMouseDown={handleMouseDown}
         onWheel={handleWheel}
-        className="w-full min-w-0 touch-pan-y select-none cursor-grab active:cursor-grabbing"
+        className="flex min-h-0 min-w-0 flex-1 touch-pan-y select-none cursor-grab active:cursor-grabbing md:w-full md:flex-none"
         style={{ perspective: 1400 }}
       >
-        <BookFrame activeLetter={activeLetter} showAlphabetTabs showCenterCrease>
+        <BookFrame activeLetter={activeLetter} showAlphabetTabs showCenterCrease fillHeight>
           <AnimatePresence mode="wait" custom={direction}>
             <motion.article
               key={word.id}
@@ -367,12 +395,12 @@ export function WordDetailPage() {
                   ? { duration: 0.05 }
                   : { duration: 0.28, ease: [0.22, 1, 0.36, 1] }
               }
-              className="flex flex-col origin-center"
+              className="flex min-h-0 flex-1 flex-col origin-center md:flex-none"
             >
               {/* Two-Page Spread Grid (Desktop/Tablet side-by-side, Mobile stacked) */}
-              <div className="grid w-full min-w-0 grid-cols-1 md:grid-cols-2">
+              <div className="grid min-h-0 w-full min-w-0 flex-1 grid-cols-1 grid-rows-[minmax(0,1fr)] md:grid-cols-2 md:grid-rows-1 md:flex-none">
                 {/* LEFT PAGE: Category Ribbon, Framed Illustration, Speaker Bubble */}
-                <div className="flex w-full min-w-0 flex-col items-center justify-between gap-3 p-3.5 sm:p-5 md:pr-7">
+                <div className={`flex min-h-0 w-full min-w-0 flex-col items-center justify-between gap-1.5 overflow-hidden p-2 md:gap-3 md:p-5 md:pr-7 ${mobilePage === 'picture' ? 'flex' : 'hidden'} md:flex`}>
                   <div className="flex w-full items-center justify-between gap-2">
                     <Link
                       to={`/words?category=${category.id}`}
@@ -387,64 +415,92 @@ export function WordDetailPage() {
                       </span>
                     </Link>
 
-                    <FavoriteButton wordId={word.id} />
+                    <button
+                      type="button"
+                      onClick={() => {
+                        playPaperRustle()
+                        flipMobilePage('details')
+                      }}
+                      className="inline-flex shrink-0 items-center gap-1 rounded-full bg-[#2C221E] px-3 py-1.5 text-xs font-bold text-[#FDF8F0] shadow-sm md:hidden"
+                    >
+                      Details
+                      <ArrowRight className="h-3.5 w-3.5" aria-hidden />
+                    </button>
                   </div>
 
                   {/* Framed Picture-Book Illustration */}
-                  <div className="w-full max-w-sm rounded-[1.5rem] border-2 border-[#e3d7c1] bg-white p-2 shadow-[0_12px_28px_-14px_rgba(44,34,30,0.28)]">
-                    <WordIllustration
-                      word={word}
-                      size="detail"
-                      className="h-44 sm:h-52 lg:h-56 w-full rounded-[1.1rem]"
+                  <WordIllustration
+                    word={word}
+                    size="detail"
+                    className="max-h-full max-w-sm md:h-52 md:min-h-0 md:flex-none lg:h-56"
+                  />
+
+                  <h1 className="shrink-0 font-display text-2xl font-bold tracking-tight text-[#2C221E] md:hidden">
+                    {word.word}
+                  </h1>
+
+                  <div className="relative flex w-full shrink-0 items-center justify-center">
+                    <button
+                      type="button"
+                      onClick={() =>
+                        speakingMode === 'word'
+                          ? stopSpeech()
+                          : void speakWord(word.word)
+                      }
+                      disabled={!isSupported}
+                      className={[
+                        'inline-flex shrink-0 items-center gap-2 rounded-full px-5 py-1.5 text-xs font-extrabold shadow-md transition-transform hover:scale-[1.03] active:scale-[0.98] cursor-pointer md:px-6 md:py-2.5 md:text-sm',
+                        speakingMode === 'word'
+                          ? 'bg-amber-300 text-[#2C221E] ring-2 ring-amber-400'
+                          : 'bg-[#2C221E] text-[#FDF8F0] hover:bg-[#41332d]',
+                      ].join(' ')}
+                    >
+                      {speakingMode === 'word' ? (
+                        <>
+                          <VolumeX className="h-4 w-4 sm:h-5 sm:w-5" aria-hidden />
+                          <span>Stop Word</span>
+                        </>
+                      ) : (
+                        <>
+                          <Volume2 className="h-4 w-4 sm:h-5 sm:w-5 text-amber-300" aria-hidden />
+                          <span>Tap to Hear Word</span>
+                        </>
+                      )}
+                    </button>
+                    <FavoriteButton
+                      wordId={word.id}
+                      className="absolute right-0 h-9 w-9"
                     />
                   </div>
-
-                  {/* Large Round Speaker Bubble Button */}
-                  <button
-                    type="button"
-                    onClick={() =>
-                      speakingMode === 'word'
-                        ? stopSpeech()
-                        : void speakWord(word.word)
-                    }
-                    disabled={!isSupported}
-                    className={[
-                      'inline-flex items-center gap-2 rounded-full px-6 py-2.5 text-sm font-extrabold shadow-md transition-transform hover:scale-[1.03] active:scale-[0.98] cursor-pointer',
-                      speakingMode === 'word'
-                        ? 'bg-amber-300 text-[#2C221E] ring-2 ring-amber-400'
-                        : 'bg-[#2C221E] text-[#FDF8F0] hover:bg-[#41332d]',
-                    ].join(' ')}
-                  >
-                    {speakingMode === 'word' ? (
-                      <>
-                        <VolumeX className="h-4 w-4 sm:h-5 sm:w-5" aria-hidden />
-                        <span>Stop Word</span>
-                      </>
-                    ) : (
-                      <>
-                        <Volume2 className="h-4 w-4 sm:h-5 sm:w-5 text-amber-300" aria-hidden />
-                        <span>Tap to Hear Word</span>
-                      </>
-                    )}
-                  </button>
                 </div>
 
                 {/* RIGHT PAGE: Word, Colour-Coded Syllables, Meaning, Read Aloud, Example */}
-                <div className="flex w-full min-w-0 flex-col justify-between gap-3 border-t border-[#e6dac3] md:border-t-0 p-3.5 sm:p-5 md:pl-7">
-                  <div className="space-y-3">
+                <div className={`flex min-h-0 w-full min-w-0 flex-col justify-between gap-1.5 overflow-hidden border-t border-[#e6dac3] p-2 md:gap-3 md:border-t-0 md:p-5 md:pl-7 ${mobilePage === 'details' ? 'flex' : 'hidden'} md:flex`}>
+                  <div className="space-y-1.5 md:space-y-3">
                     <div className="flex items-center justify-between gap-2">
                       <span className="inline-flex rounded-full bg-[#f4ecdc] px-3 py-1 text-[10px] font-bold uppercase tracking-[0.14em] text-[#6e5d52] ring-1 ring-[#e2d4bc]">
                         {word.partOfSpeech}
                       </span>
 
-                      <span className="text-xs font-bold tracking-wide text-[#8a7566]">
+                      <button
+                        type="button"
+                        onClick={() => {
+                          playPaperRustle()
+                          flipMobilePage('picture')
+                        }}
+                        className="rounded-full bg-[#2C221E] px-3 py-1.5 text-xs font-bold text-[#FDF8F0] md:hidden"
+                      >
+                        ← Picture
+                      </button>
+
+                      <span className="hidden text-xs font-bold tracking-wide text-[#8a7566] md:inline">
                         Page {currentIndex + 1} of {words.length}
                       </span>
                     </div>
 
                     {/* Large Espresso-Ink Word + Colour-Coded Phonics Syllables */}
                     <div className="space-y-2 text-center md:text-left">
-                      <h1 className="font-display text-3xl sm:text-4xl lg:text-[2.75rem] font-bold tracking-tight text-[#2C221E] leading-tight">
+                      <h1 className="font-display text-2xl sm:text-4xl lg:text-[2.75rem] font-bold tracking-tight text-[#2C221E] leading-tight">
                         {word.word}
                       </h1>
 
@@ -481,7 +537,7 @@ export function WordDetailPage() {
                     </div>
 
                     {/* Kid-Friendly Meaning + Read Aloud */}
-                    <div className="space-y-2 rounded-2xl border border-[#e6dac3] bg-white/80 p-3 sm:p-4 shadow-xs">
+                    <div className="space-y-1.5 rounded-2xl border border-[#e6dac3] bg-white/80 p-2.5 md:space-y-2 md:p-4 shadow-xs">
                       <div className="flex items-center justify-between gap-2">
                         <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-[#8a7566]">
                           Meaning
@@ -515,13 +571,13 @@ export function WordDetailPage() {
                         </button>
                       </div>
 
-                      <p className="text-base sm:text-lg font-medium leading-relaxed text-[#2C221E]">
+                      <p className="text-[13px] sm:text-lg font-medium leading-snug sm:leading-relaxed text-[#2C221E]">
                         {word.meaning}
                       </p>
                     </div>
 
                     {/* Playful Example Sentence */}
-                    <div className="rounded-2xl border border-amber-200/80 bg-amber-50/70 p-3 sm:p-4">
+                    <div className="rounded-2xl border border-amber-200/80 bg-amber-50/70 p-2.5 md:p-4">
                       <div className="flex items-center justify-between gap-2">
                         <p className="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-[0.14em] text-amber-900">
                           <Quote className="h-3.5 w-3.5" aria-hidden />
@@ -546,7 +602,7 @@ export function WordDetailPage() {
                         ) : null}
                       </div>
 
-                      <p className="mt-1.5 text-sm sm:text-base leading-relaxed text-[#46362d]">
+                      <p className="mt-1 text-xs sm:mt-1.5 sm:text-base leading-snug sm:leading-relaxed text-[#46362d]">
                         &ldquo;{word.example}&rdquo;
                       </p>
                     </div>
@@ -560,15 +616,9 @@ export function WordDetailPage() {
               </div>
 
               {/* Mobile subtle swipe footer (no Next/Prev buttons on mobile) */}
-              <div className="flex md:hidden items-center justify-between gap-2 border-t border-[#e6dac3] bg-[#f7efe0]/75 px-3.5 py-2 text-[11px] font-bold text-[#7c6959]">
-                <span className="truncate max-w-[28%]">
-                  {prevWord ? `← ${prevWord.word}` : 'Start'}
-                </span>
-                <span className="shrink-0 rounded-full bg-white/85 px-2.5 py-0.5 text-[10px] text-[#5b4b42] ring-1 ring-[#e2d4bc]">
-                  {currentIndex + 1} / {words.length} · Swipe to flip
-                </span>
-                <span className="truncate max-w-[28%] text-right">
-                  {nextWord ? `${nextWord.word} →` : 'End'}
+              <div className="flex shrink-0 justify-center border-t border-[#e6dac3] bg-[#f7efe0]/75 px-2.5 py-1 text-[10px] font-bold text-[#7c6959] md:hidden">
+                <span>
+                  Word {currentIndex + 1} of {words.length} · Swipe to flip
                 </span>
               </div>
 

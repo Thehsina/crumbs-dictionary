@@ -135,6 +135,14 @@ function isChromiumBrowser(): boolean {
   return /Chrome|Chromium|Edg/i.test(navigator.userAgent)
 }
 
+function isMobileBrowser(): boolean {
+  if (typeof navigator === 'undefined') return false
+  return (
+    /Android|iPhone|iPad|iPod|Mobile/i.test(navigator.userAgent) ||
+    (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1)
+  )
+}
+
 function filterCleanEnglishVoices(
   voices: SpeechSynthesisVoice[],
 ): SpeechSynthesisVoice[] {
@@ -431,6 +439,15 @@ export function useSpeech() {
     const token = playbackToken
     const key = word.trim().toLowerCase()
     const isSingleWord = Boolean(key) && !key.includes(' ')
+
+    // Mobile browsers can reject media playback after an async lookup ends the tap gesture.
+    if (
+      isMobileBrowser() &&
+      getSpeechSynthesis() &&
+      typeof SpeechSynthesisUtterance !== 'undefined'
+    ) {
+      return speakWithWarmTTS(word, 'word', token, key)
+    }
 
     // 1. Multi-word entries or confirmed misses -> synchronous TTS
     if (!isSingleWord || (audioUrlCache.has(key) && !audioUrlCache.get(key))) {

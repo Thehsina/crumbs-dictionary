@@ -39,12 +39,12 @@ export function WordCard({ word, badge }: WordCardProps) {
       }}
       className="group relative flex h-full flex-col overflow-hidden rounded-[1.75rem] bg-[#fdf8f0] shadow-[0_12px_36px_-20px_rgba(44,34,30,0.3)] ring-1 ring-[#dfd3bc]"
     >
-      <Link
-        to={`/word/${word.slug}`}
-        onClick={() => playPaperRustle()}
-        className="flex flex-1 flex-col"
-      >
-        <div className="relative overflow-hidden">
+      <div className="relative overflow-hidden">
+        <Link
+          to={`/word/${word.slug}`}
+          onClick={() => playPaperRustle()}
+          className="block"
+        >
           <WordIllustration
             word={word}
             size="card"
@@ -66,8 +66,23 @@ export function WordCard({ word, badge }: WordCardProps) {
               {badge}
             </div>
           ) : null}
-        </div>
+        </Link>
 
+        <Link
+          to={`/word/${word.slug}`}
+          onClick={() => playPaperRustle()}
+          className="absolute right-3 top-3 inline-flex items-center gap-1 rounded-full bg-[#2C221E] px-3 py-1.5 text-xs font-bold text-[#FDF8F0] shadow-sm transition-colors hover:bg-[#41332d]"
+        >
+          <span>Details</span>
+          <ArrowRight className="h-3.5 w-3.5" aria-hidden />
+        </Link>
+      </div>
+
+      <Link
+        to={`/word/${word.slug}`}
+        onClick={() => playPaperRustle()}
+        className="flex flex-1 flex-col"
+      >
         <div className="flex flex-1 flex-col gap-2 px-5 pt-5 pb-3">
           <div className="flex items-baseline justify-between gap-2">
             <h3 className="font-display text-2xl font-bold tracking-tight text-[#2a2238] group-hover:text-[#6d56c1] transition-colors">
@@ -105,17 +120,6 @@ export function WordCard({ word, badge }: WordCardProps) {
           <span>{isPlayingThisWord ? 'Playing...' : 'Listen'}</span>
         </button>
 
-        <Link
-          to={`/word/${word.slug}`}
-          onClick={() => playPaperRustle()}
-          className="inline-flex items-center gap-1 rounded-full bg-[#2C221E] px-3.5 py-1.5 text-xs font-bold text-[#FDF8F0] shadow-sm transition-all hover:bg-[#41332d]"
-        >
-          <span>Open Page</span>
-          <ArrowRight className="h-3.5 w-3.5" aria-hidden />
-        </Link>
-      </div>
-
-      <div className="absolute right-3 top-3 z-10">
         <FavoriteButton wordId={word.id} />
       </div>
     </motion.article>

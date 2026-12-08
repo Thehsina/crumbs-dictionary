@@ -35,7 +35,7 @@ export function BookQuickSearch({ className = 'max-w-md' }: BookQuickSearchProps
   }
 
   return (
-    <div className={['relative w-full min-w-0', className].filter(Boolean).join(' ')}>
+    <div className={['relative w-full min-w-0 shrink-0', className].filter(Boolean).join(' ')}>
       <form
         onSubmit={(e) => {
           e.preventDefault()
@@ -59,7 +59,7 @@ export function BookQuickSearch({ className = 'max-w-md' }: BookQuickSearchProps
           onChange={(e) => setQuery(e.target.value)}
           placeholder="Look up any word (e.g. elephant, moon)..."
           aria-label="Quick word lookup"
-          className="w-full rounded-full border border-[#d6cbb7] bg-[#fdf8f0] py-2 pl-10 pr-9 text-sm text-[#2C221E] placeholder:text-[#8c7a6b] shadow-sm focus:border-[#8a6a4f] focus:bg-white focus:outline-none"
+          className="w-full rounded-full border border-[#d6cbb7] bg-[#fdf8f0] py-1.5 pl-10 pr-9 text-xs text-[#2C221E] placeholder:text-[#8c7a6b] shadow-sm focus:border-[#8a6a4f] focus:bg-white focus:outline-none sm:py-2 sm:text-sm"
         />
         {query ? (
           <button

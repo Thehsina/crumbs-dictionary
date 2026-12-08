@@ -46,6 +46,13 @@
     linear-gradient(160deg, #e5e8dc 0%, #eae3d2 52%, #e2d7c3 100%);
 }
 
+@media (max-width: 767px) {
+  .book-desk-bg {
+    background-color: #f5f2eb;
+    background-image: none;
+  }
+}
+
 .book-paper {
   background-color: #fdf8f0;
   background-image: radial-gradient(
