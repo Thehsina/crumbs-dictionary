@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="420" height="84" viewBox="0 0 420 84" fill="none">
+  <defs>
+    <linearGradient id="crumbBadge" x1="8" y1="8" x2="76" y2="76" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FCD34D" />
+      <stop offset="50%" stop-color="#FBBF24" />
+      <stop offset="100%" stop-color="#FB923C" />
+    </linearGradient>
+  </defs>
+
+  <!-- Warm Amber Book & Crumbs Icon Mark -->
+  <rect x="8" y="8" width="68" height="68" rx="20" fill="url(#crumbBadge)" stroke="#D97706" stroke-opacity="0.3" stroke-width="1.5" />
+  <g transform="translate(22, 22)" stroke="#2A2238" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M4 32V7.5A4.167 4.167 0 0 1 8.167 3.333H29a1.667 1.667 0 0 1 1.667 1.667v30A1.667 1.667 0 0 1 29 36.667H8.167a1.667 1.667 0 0 1 0-8.334H30.667" />
+    <circle cx="16.5" cy="15.5" r="2" fill="#2A2238" stroke="none" />
+    <circle cx="22.5" cy="12" r="1.4" fill="#2A2238" stroke="none" />
+    <circle cx="21.5" cy="19.5" r="1.6" fill="#2A2238" stroke="none" />
+  </g>
+
+  <!-- Wordmark -->
+  <text x="92" y="45" font-family="Georgia, 'Fraunces', serif" font-size="31" font-weight="700" fill="#2C221E" letter-spacing="-0.5">
+    Crumb’s <tspan fill="#C44536">Dictionary</tspan>
+  </text>
+  <text x="93" y="65" font-family="system-ui, -apple-system, 'DM Sans', sans-serif" font-size="11.5" font-weight="700" fill="#8A6E5A" letter-spacing="2.6">
+    PICTURE &amp; PHONICS · BRITISH ENGLISH
+  </text>
+</svg>
